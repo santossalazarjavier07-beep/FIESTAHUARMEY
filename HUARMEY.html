@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Control de abordaje · Grupo 1 · 13-12</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5f2;--card:#fff;--tx:#14221a;--mu:#68766d;--ln:#dde3db;--ac:#15803d;--acb:#dcf3e4;--onac:#fff;--pe:#b45309;--peb:#fdf0dc}
+:root[data-theme="dark"]{--bg:#111713;--card:#1b241e;--tx:#edf3ee;--mu:#98a79c;--ln:#2b372f;--ac:#4ade80;--acb:#173626;--onac:#06210f;--pe:#fbbf77;--peb:#3a2a12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111713;--card:#1b241e;--tx:#edf3ee;--mu:#98a79c;--ln:#2b372f;--ac:#4ade80;--acb:#173626;--onac:#06210f;--pe:#fbbf77;--peb:#3a2a12}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:680px;margin-inline:auto;padding:0 12px 24px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:12px 0 6px;z-index:2}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:17px;margin:0}
+.live{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--pe)}
+.live.on i{background:var(--ac)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 0}
+.seg button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:11px;font:inherit;font-weight:600}
+.seg button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.seg button.on.d{background:var(--pe);border-color:var(--pe);color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.kpi div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:26px;line-height:1.1}
+.kpi span{font-size:12px;color:var(--mu)}
+.kpi .s b{color:var(--ac)}.kpi .f b{color:var(--pe)}
+.bar{height:6px;background:var(--ln);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 6px}
+.tabs button{flex:none;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:20px;padding:8px 13px;font-size:14px}
+.tabs button.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+input{width:100%;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--tx);font-size:16px}
+.row{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:6px 8px 6px 6px;margin:8px 0}
+.row.ok{background:var(--acb);border-color:var(--ac)}
+.main{flex:1;min-width:0;display:flex;align-items:center;gap:11px;background:none;border:0;padding:7px;text-align:left;color:var(--tx);font:inherit}
+.chk{flex:none;width:34px;height:34px;border:2px solid var(--ln);border-radius:50%;display:grid;place-items:center;font-size:19px;color:var(--onac)}
+.ok .chk{background:var(--ac);border-color:var(--ac)}
+.nm{font-weight:600}
+.mt{font-size:13px;color:var(--mu);margin-top:2px}
+.tg{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:1px 7px;margin-top:3px;background:var(--peb);color:var(--pe)}
+.tg.p{background:var(--acb);color:var(--ac)}
+.tm{font-weight:700;color:var(--ac);font-size:13px;white-space:nowrap}
+.acts{display:flex;gap:6px}
+.acts a{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;text-decoration:none;font-size:18px;background:var(--bg)}
+.sec{font-size:12px;letter-spacing:.06em;color:var(--mu);margin:14px 2px 0;text-transform:uppercase}.sec b{color:var(--tx);font-size:14px}
+.undo{flex:none;padding:9px 11px;border-radius:10px;border:1px solid var(--pe);background:var(--peb);color:var(--pe);font:inherit;font-size:13px;font-weight:700}
+.acts .del{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--pe);font-size:16px}
+.addb{width:100%;margin:8px 0 0;padding:12px;border:1.5px dashed var(--pe);border-radius:12px;background:var(--peb);color:var(--pe);font:inherit;font-weight:600}
+.form{background:var(--card);border:1px solid var(--pe);border-radius:14px;padding:12px;margin:8px 0 0;display:grid;gap:8px}
+.form b{font-size:14px}
+.form .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form button{padding:11px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;font-weight:600}
+.form button.sv{background:var(--pe);border-color:var(--pe);color:#fff}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
+.tools button{padding:11px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;font-weight:600;font-size:14px}
+#fi{display:none}
+.note{font-size:12px;color:var(--mu);text-align:center;margin-top:16px}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script></head><body>
+<div class="top">
+ <div class="hd"><h1>🚌 Control de abordaje · Grupo 1 · 13-12</h1><span class="live" id="lv"><i></i><span id="lt">Conectando…</span></span></div>
+ <div class="seg"><button id="v1" class="on">Abordaje</button><button id="v2" class="d">Deben</button></div>
+ <div class="kpi" id="kpi"></div>
+ <div class="bar"><i id="pg"></i></div>
+ <div class="tabs" id="tabs"></div>
+ <input type="search" id="q" placeholder="Buscar nombre o celular…" autocomplete="off">
+</div>
+<div class="tools"><button id="ex">⬇ Exportar Excel</button><button id="im">⬆ Importar Excel</button></div>
+<input type="file" id="fi" accept=".xlsx,.xls,.csv">
+<div id="add"></div>
+<div id="list"></div>
+<div class="note" id="nt"></div>
+<script>
+const DEF=[
+["Denisse Ramos Aliaga","",216,"PUENTE NUEVO"],
+["Benny A, de Denisse","",0,"PUENTE NUEVO"],
+["Ana Bertha Acevedo","",210,"SAN BORJA-CALLE COMERCIO"],
+["David A. de Ana","",0,"SAN BORJA-CALLE COMERCIO"],
+["Giorgia A. de Ana","",0,"SAN BORJA-CALLE COMERCIO"],
+["Matías A. de Ana","",0,"SAN BORJA-CALLE COMERCIO"],
+["Lizbeth Neyra","",110,"PLAZA NORTE"],
+["Nicida A. de Lizbeth","",110,"PLAZA NORTE"],
+["Nery Ramos Quispe","",216,"PUENTE NUEVO"],
+["hija Nery Ramos Quispe","",0,"PUENTE NUEVO"],
+["Yeny Franco","",90,"PUENTE NUEVO"],
+["amiga de yeny Franco","",90,"PUENTE NUEVO"],
+["allil","",424,"SAN BORJA-CALLE COMERCIO"],
+["Brisa Alison A de Allil","",0,"SAN BORJA-CALLE COMERCIO"],
+["amiga de Allil","",0,"SAN BORJA-CALLE COMERCIO"]
+].map((a,i)=>({id:"h"+String(i+1).padStart(2,"0"),n:a[0],c:a[1],d:a[2],e:a[3]||"Sin embarque"}));
+let P=DEF;
+const $=id=>document.getElementById(id);
+const money=n=>"S/ "+n.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const hm=()=>new Date().toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit"});
+const COL={b:"abordaje",g:"pagos",x:"extras",r:"quitados"};
+let S={b:{},g:{},x:{},r:{}},view="b",tab="Todos",q="",db=null,adding=false;
+for(const k of["b","g","x","r"]){try{S[k]=JSON.parse(localStorage.getItem("ctl-"+k)||"{}")}catch(e){}}
+try{const l=JSON.parse(localStorage.getItem("ctl-l")||"null");if(l&&l.length)P=l}catch(e){}
+function status(on){$("lv").className="live"+(on?" on":"");$("lt").textContent=on?"En vivo":"Solo este dispositivo";
+ $("nt").textContent=on?"Todos los que tengan este enlace ven los cambios al instante.":"Sin conexión compartida: los registros se guardan solo en este dispositivo."}
+status(false);
+const act=()=>P.filter(p=>!S.r[p.id]),gone=()=>P.filter(p=>S.r[p.id]);
+function render(){
+ const P=act();
+ const X=Object.entries(S.x).map(([id,v])=>({id,n:v.n,c:v.c||"",d:+v.d||0,e:"Fuera de abordaje",x:1}));
+ const owes=[...P.filter(p=>p.d>0),...X],paid=p=>!!S.g[p.id];
+ $("v1").classList.toggle("on",view==="b");$("v2").classList.toggle("on",view==="g");
+ $("v2").textContent="Deben ("+owes.filter(p=>!paid(p)).length+")";
+ const base=view==="g"?owes:P;
+ if(view==="b"){
+  const ok=P.filter(p=>S.b[p.id]).length;
+  $("kpi").innerHTML=`<div><b>${P.length}</b><span>Pasajeros</span></div><div class="s"><b>${ok}</b><span>Subieron</span></div><div class="f"><b>${P.length-ok}</b><span>Faltan</span></div>`;
+  $("pg").style.width=(P.length?ok/P.length*100:0)+"%";
+ }else{
+  const tot=owes.reduce((s,p)=>s+p.d,0),cob=owes.filter(paid).reduce((s,p)=>s+p.d,0);
+  $("kpi").innerHTML=`<div class="f"><b>${money(tot-cob)}</b><span>Por cobrar</span></div><div class="s"><b>${money(cob)}</b><span>Cobrado</span></div><div><b>${money(tot)}</b><span>Total</span></div>`;
+  $("pg").style.width=(tot?cob/tot*100:0)+"%";
+ }
+ const done=p=>view==="b"?!!S.b[p.id]:paid(p);
+ const ORD=["SAN BORJA-CALLE COMERCIO","PUENTE NUEVO","PLAZA NORTE"],rk=t=>{const i=ORD.indexOf(t);return i<0?ORD.length:i};
+ const pts=["Todos",...[...new Set(base.map(p=>p.e))].sort((a,b)=>rk(a)-rk(b))];if(!pts.includes(tab))tab="Todos";
+ $("tabs").innerHTML=pts.map(t=>{const l=base.filter(p=>t==="Todos"||p.e===t);return `<button class="${t===tab?"on":""}" data-t="${t}">${t} ${l.filter(done).length}/${l.length}</button>`}).join("");
+ const f=q.toLowerCase(),l=base.filter(p=>(tab==="Todos"||p.e===tab)&&(p.n+" "+p.c).toLowerCase().includes(f));
+ const row=p=>{
+  const h=view==="b"?S.b[p.id]:S.g[p.id],isP=paid(p);
+  const tag=p.d>0?(isP?`<span class="tg p">Pagó ${money(p.d)}</span>`:`<span class="tg">Debe ${money(p.d)}</span>`):"";
+  const acts=`<div class="acts">${p.c?`<a href="tel:${p.c}" aria-label="Llamar">📞</a>`:""}${p.c.length===9?`<a href="https://wa.me/51${p.c}" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>`:""}${p.x?`<button class="del" data-x="${p.id}" aria-label="Quitar">✕</button>`:`<button class="del" data-q="${p.id}" aria-label="Quitar pasajero">✕</button>`}</div>`;
+  return `<div class="row ${h?"ok":""}"><button class="main" data-i="${p.id}"><span class="chk">${h?"✓":""}</span><span><div class="nm">${p.n}</div><div class="mt">${p.e} · ${p.c||"sin celular"}</div>${tag}</span>${h&&typeof h==="string"?`<span class="tm">${h}</span>`:""}</button>${view==="g"&&isP?`<button class="undo" data-u="${p.id}">↩ Deben</button>`:""}${acts}</div>`};
+ const sh=t=>{const g=base.filter(p=>p.e===t),d=g.filter(done).length,n=g.length;return view==="b"?`${n} pasajero${n===1?"":"s"} · ${d} subieron · ${n-d} faltan`:`${n} con deuda · ${d} pagaron · por cobrar ${money(g.filter(p=>!done(p)).reduce((s,p)=>s+p.d,0))}`};
+ $("list").innerHTML=pts.slice(1).map(t=>({t,l:l.filter(p=>p.e===t)})).filter(g=>g.l.length).map(g=>`<div class="sec"><b>${g.t}</b> · ${sh(g.t)}</div>`+[...g.l.filter(p=>!done(p)),...g.l.filter(done)].map(row).join("")).join("")||'<p class="mt">Sin resultados</p>';
+ const rm=gone().filter(p=>(p.n+" "+p.c).toLowerCase().includes(f));
+ if(rm.length)$("list").innerHTML+=`<div class="sec">Quitados (${rm.length})</div>`+rm.map(p=>`<div class="row"><div class="main"><span><div class="nm">${p.n}</div><div class="mt">${p.e} · ${p.c||"sin celular"}</div></span></div><button class="undo" data-r="${p.id}">↩ Restaurar</button></div>`).join("");
+}
+function renderAdd(){
+ $("add").innerHTML=view!=="g"?"":adding?`<div class="form"><b>Deudor que no está en la lista de abordaje</b><input id="an" placeholder="Nombre" autocomplete="off"><div class="g"><input id="ac" type="tel" inputmode="numeric" placeholder="Celular"><input id="ad" type="text" inputmode="decimal" placeholder="Debe (S/)"></div><div class="g"><button id="ax">Cancelar</button><button class="sv" id="as">Guardar</button></div></div>`:`<button class="addb" id="ab">+ Agregar deudor fuera de la lista</button>`;
+}
+$("add").onclick=async e=>{
+ const id=e.target.id;
+ if(id==="ab"){adding=true;renderAdd();$("an").focus()}
+ else if(id==="ax"){adding=false;renderAdd()}
+ else if(id==="as"){
+  const n=$("an").value.trim(),c=$("ac").value.replace(/\D/g,""),d=parseFloat($("ad").value.replace(",","."));
+  if(!n||!(d>0)){alert("Escribe el nombre y cuánto debe.");return}
+  const xid="x"+Date.now(),v={n,c,d,ts:Date.now()};
+  adding=false;renderAdd();
+  if(db){try{await db.collection(COL.x).doc(xid).set(v)}catch(x){alert("No tienes permiso para registrar. Pide acceso de edición al dueño de la página.")}}
+  else{S.x[xid]=v;try{localStorage.setItem("ctl-x",JSON.stringify(S.x))}catch(x){}render()}
+ }
+};
+$("v1").onclick=()=>{view="b";renderAdd();render()};$("v2").onclick=()=>{view="g";renderAdd();render()};
+$("tabs").onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;render()}};
+$("q").oninput=e=>{q=e.target.value;render()};
+$("list").onclick=async e=>{
+ const rq=e.target.closest("[data-q]");
+ if(rq){const id=rq.dataset.q,p=P.find(x=>x.id===id);if(!p||!confirm("¿Quitar a "+p.n+" de la lista? Podrás restaurarlo al final de la página."))return;
+  if(db){try{await db.collection(COL.r).doc(id).set({t:hm(),ts:Date.now()})}catch(x){alert("No tienes permiso para registrar. Pide acceso de edición al dueño de la página.")}}
+  else{S.r[id]=hm();try{localStorage.setItem("ctl-r",JSON.stringify(S.r))}catch(x){}render()}
+  return}
+ const rr=e.target.closest("[data-r]");
+ if(rr){const id=rr.dataset.r;
+  if(db){try{await db.collection(COL.r).doc(id).delete()}catch(x){alert("No tienes permiso para registrar. Pide acceso de edición al dueño de la página.")}}
+  else{delete S.r[id];try{localStorage.setItem("ctl-r",JSON.stringify(S.r))}catch(x){}render()}
+  return}
+ const un=e.target.closest("[data-u]");
+ if(un){const uid=un.dataset.u;
+  if(db){try{await db.collection(COL.g).doc(uid).delete()}catch(x){alert("No tienes permiso para registrar. Pide acceso de edición al dueño de la página.")}}
+  else{delete S.g[uid];try{localStorage.setItem("ctl-g",JSON.stringify(S.g))}catch(x){}render()}
+  return}
+ const dx=e.target.closest("[data-x]");
+ if(dx){const xid=dx.dataset.x,v=S.x[xid];if(!v||!confirm("¿Quitar a "+v.n+" de la lista de deudores?"))return;
+  if(db){try{await db.collection(COL.x).doc(xid).delete()}catch(x){alert("No tienes permiso para quitar.")}}
+  else{delete S.x[xid];try{localStorage.setItem("ctl-x",JSON.stringify(S.x))}catch(x){}render()}
+  return}
+ const b=e.target.closest("[data-i]");if(!b)return;
+ const id=b.dataset.i,k=view,was=!!S[k][id],p=P.find(x=>x.id===id)||{n:(S.x[id]||{}).n||"",d:(S.x[id]||{}).d||0};
+ if(!was&&k==="g"&&!confirm("¿Marcar que "+p.n+" ya pagó?"))return;
+ if(was&&!confirm((k==="b"?"¿Quitar el registro de abordaje de ":"¿Quitar el pago de ")+p.n+"?"))return;
+ if(db){try{const d=db.collection(COL[k]).doc(id);was?await d.delete():await d.set({t:hm(),ts:Date.now()})}catch(x){alert("No tienes permiso para registrar. Pide acceso de edición al dueño de la página.")}}
+ else{was?delete S[k][id]:S[k][id]=hm();try{localStorage.setItem("ctl-"+k,JSON.stringify(S[k]))}catch(x){}render()}
+};
+const slug=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+let LI=new Set();
+const noXL=()=>typeof XLSX==="undefined"&&(alert("No se pudo cargar el módulo de Excel. Revisa tu conexión y recarga la página."),true);
+$("ex").onclick=async()=>{
+ if(noXL())return;
+ const P=act();
+ const dl=await claude.use("downloads");
+ if(!dl){alert("La descarga no está disponible en esta vista. Abre el enlace directamente en claude.ai.");return}
+ const X=Object.entries(S.x).map(([id,v])=>({id,n:v.n,c:v.c||"",d:+v.d||0}));
+ const t=v=>typeof v==="string"&&v!=="✓"?v:"";
+ const rows=[["N°","NOMBRES","CELULAR","DEBE","P. EMBARQUE","ABORDAJE","HORA ABORDAJE","PAGO","HORA PAGO","FUERA DE LISTA"]];let n=0;
+ P.forEach(p=>rows.push([++n,p.n,p.c,p.d||"",p.e==="Sin embarque"?"":p.e,S.b[p.id]?"Subió":"Falta",t(S.b[p.id]),p.d>0?(S.g[p.id]?"Pagó":"Debe"):"",t(S.g[p.id]),"No"]));
+ X.forEach(p=>rows.push([++n,p.n,p.c,p.d,"","","",S.g[p.id]?"Pagó":"Debe",t(S.g[p.id]),"Sí"]));
+ const owes=[...P.filter(p=>p.d>0),...X],tot=owes.reduce((s,p)=>s+p.d,0),cob=owes.filter(p=>S.g[p.id]).reduce((s,p)=>s+p.d,0),ok=P.filter(p=>S.b[p.id]).length;
+ const ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=[5,30,12,8,14,12,14,8,11,14].map(w=>({wch:w}));
+ const rs=XLSX.utils.aoa_to_sheet([["Resumen",""],["Pasajeros en lista",P.length],["Subieron",ok],["Faltan",P.length-ok],["Total deuda (S/)",tot],["Cobrado (S/)",cob],["Por cobrar (S/)",tot-cob]]);rs["!cols"]=[{wch:22},{wch:12}];
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Pasajeros");XLSX.utils.book_append_sheet(wb,rs,"Resumen");
+ try{await dl.save({filename:"control_abordaje_"+new Date().toISOString().slice(0,10)+".xlsx",data:XLSX.write(wb,{type:"array",bookType:"xlsx"})})}
+ catch(x){if(!x||x.code!=="declined")alert("No se pudo guardar el archivo.")}
+};
+$("im").onclick=()=>$("fi").click();
+$("fi").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f||noXL())return;
+ let rows;
+ try{const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""})}catch(x){alert("No pude leer el archivo. Usa un .xlsx o .csv.");return}
+ const hi=rows.findIndex(r=>r.some(c=>/nombre/i.test(String(c))));
+ const hd=hi>=0?rows[hi].map(c=>String(c).trim().toLowerCase()):[];
+ const col=(re,d)=>{const i=hd.findIndex(c=>re.test(c));return i>=0?i:(hi>=0?-1:d)};
+ const iN=col(/nombre/,1),iC=col(/cel|tel|fono|whats/,2),iD=col(/debe|deuda|saldo/,3),iE=col(/embarque/,4),iF=col(/fuera/,-1);
+ if(iN<0){alert("No encontré la columna NOMBRES.");return}
+ const num=v=>typeof v==="number"?v:(parseFloat(String(v).replace(/[^\d.,-]/g,"").replace(",","."))||0);
+ const L=[],XX=[];
+ for(const r of rows.slice(hi+1)){
+  const n=String(r[iN]??"").trim();if(!n||/^total/i.test(n))continue;
+  const o={n,c:iC>=0?String(r[iC]??"").replace(/\D/g,""):"",d:iD>=0?num(r[iD]):0,e:(iE>=0?String(r[iE]??"").trim().toUpperCase():"")||"Sin embarque"};
+  (iF>=0&&/^s[ií]/i.test(String(r[iF]).trim())?XX:L).push(o);
+ }
+ if(!L.length&&!XX.length){alert("No encontré pasajeros en el archivo.");return}
+ if(!confirm("Se encontraron "+L.length+" pasajeros ("+L.filter(p=>p.d>0).length+" con deuda)"+(XX.length?" y "+XX.length+" deudores fuera de la lista":"")+".\n\n¿Reemplazar la lista actual? Los abordajes y pagos de las mismas personas se conservan."))return;
+ const old={};P.forEach(p=>old[slug(p.n)]=p.id);
+ const oldX={};Object.entries(S.x).forEach(([id,v])=>oldX[slug(v.n)]=id);
+ const used=new Set();
+ const mk=(n,map,pre)=>{const b=map[slug(n)]||pre+slug(n).slice(0,40);let id=b,k=2;while(used.has(id))id=b+"_"+(k++);used.add(id);return id};
+ const nl=L.map((o,i)=>({...o,id:mk(o.n,old,"i_"),o:i})),nx=XX.map(o=>({...o,id:mk(o.n,oldX,"x_")}));
+ if(db){
+  try{
+   $("lt").textContent="Importando…";
+   for(const o of nl)await db.collection("lista").doc(o.id).set({n:o.n,c:o.c,d:o.d,e:o.e,o:o.o});
+   const keep=new Set(nl.map(o=>o.id));
+   for(const id of LI)if(!keep.has(id))await db.collection("lista").doc(id).delete();
+   if(iF>=0){
+    for(const o of nx)await db.collection(COL.x).doc(o.id).set({n:o.n,c:o.c,d:o.d,ts:Date.now()});
+    const kx=new Set(nx.map(o=>o.id));
+    for(const id of Object.keys(S.x))if(!kx.has(id))await db.collection(COL.x).doc(id).delete();
+   }
+  }catch(x){alert("No tienes permiso para importar. Pide acceso de edición al dueño de la página.")}
+  status(!!db);
+ }else{
+  P=nl.length?nl:DEF;
+  try{localStorage.setItem("ctl-l",JSON.stringify(nl))}catch(x){}
+  if(iF>=0){S.x={};nx.forEach(o=>S.x[o.id]={n:o.n,c:o.c,d:o.d,ts:Date.now()});try{localStorage.setItem("ctl-x",JSON.stringify(S.x))}catch(x){}}
+  render();
+ }
+};
+renderAdd();render();
+(async()=>{
+ try{
+  const c=await claude.use("db");if(!c)return;db=c;
+  db.collection("lista").onSnapshot(s=>{
+   LI=new Set(s.docs.map(d=>d.id));
+   const a=s.docs.map(d=>{const v=d.data()||{};return{id:d.id,n:v.n||"",c:v.c||"",d:+v.d||0,e:v.e||"Sin embarque",o:v.o||0}}).sort((x,y)=>x.o-y.o);
+   P=a.length?a:DEF;render();
+  },()=>{});
+  for(const k of["b","g","x","r"]){
+   db.collection(COL[k]).onSnapshot(s=>{S[k]={};s.docs.forEach(d=>{const v=d.data();if(v)S[k][d.id]=k==="x"?v:(v.t||"✓")});status(true);render()},()=>{db=null;status(false)});
+  }
+ }catch(e){}
+})();
+</script></body></html>
